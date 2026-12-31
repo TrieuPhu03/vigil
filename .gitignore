@@ -1,0 +1,46 @@
+# pnpm workspace
+node_modules/
+.pnpm-store/
+
+# Local secrets and Cloudflare Workers state
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.wrangler/
+
+# Local databases and exports (keep Drizzle migrations)
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-*
+*.sqlite3-*
+*.db-*
+*.dump
+*.dump.sql
+*.backup.sql
+*.export.sql
+db-exports/
+
+# Next.js and TypeScript build output
+.next/
+apps/web/out/
+next-env.d.ts
+dist/
+*.tsbuildinfo
+
+# Tests, browser sessions and diagnostics
+coverage/
+playwright-report/
+test-results/
+playwright/.auth/
+auth-traces/
+session-fixtures/
+.eslintcache
+*.log
+
+# System files
+.DS_Store
+Thumbs.db

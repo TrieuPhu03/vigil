@@ -16,7 +16,7 @@ Explain decisions and verification in Vietnamese. Use English for code, docs and
 - UI, charts and responsive states — [Concept 03](vigil-guide/DESIGN_SYSTEM.md).
 - D1 or schema changes — [Database](vigil-guide/DATABASE.md). Use local D1 for development.
 - Sessions or operator access — [Auth](vigil-guide/AUTH.md). For any trust boundary, secrets or incident response, consult [Security](vigil-guide/SECURITY.md).
-- Branches, PRs, migrations or releases — [Git and delivery](vigil-guide/GIT_CICD.md). A merge never authorizes deployment.
+- Branches, PRs, migrations or releases — [Git and delivery](vigil-guide/GIT_CICD.md). Branch from updated `dev`, target `dev` and sync it after merge. Reserve `main` for release PRs from `dev`. Never commit directly to either branch. A merge never authorizes deployment.
 
 ## Complete the task
 

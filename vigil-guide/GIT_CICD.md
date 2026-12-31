@@ -1,25 +1,40 @@
-# Vigil | GitHub Flow, automated CI and manual CD
+# Vigil | Dev and main workflow, automated CI and manual CD
 
 **Accepted policy.** Implementation is pending. The target is one public GitHub portfolio repository. Publishing it requires a separate action after reviewing files and history. See [security controls](SECURITY.md) and [release tests](TESTING.md).
 
 ## Change path
 
-1. Start from current main. Link the [task](TASKS.md) to a GitHub Issue when the remote exists. Create one short-lived branch per reviewable change.
-2. Open a PR to main. Run automated checks on creation, updates and reopening. Review your own diff, including generated files and migrations. Request fixes on failed checks.
-3. Configure main to require a PR and the stable CI status after its first successful run. Set required approving reviews to zero for solo development. Block force pushes and deletion. Squash merge after green checks and self-review, then delete the merged branch.
-4. A merge leaves production untouched. The operator separately dispatches a release from main. Record the commit, migration state, smoke results and recovery version.
+Keep two long-lived branches. `dev` integrates completed work. `main` holds approved releases. Do not commit or push directly to either branch.
+
+1. Check `git status -sb`. Preserve any pending edits and keep them with their intended task. From a clean working tree, sync local dev before creating a short-lived branch. For example, for the foundation task run these commands in order, stopping on any failure.
+
+   ```sh
+   git switch dev
+   git pull --ff-only origin dev
+   git switch -c feat/project-foundation
+   ```
+
+2. Commit on the work branch. Push that branch and open a PR with **base dev**. Link the [task](TASKS.md) in the PR body. Review the diff, generated files and migrations. If the PR conflicts, fetch origin and merge `origin/dev` into the work branch, resolve there, rerun checks and update the PR.
+3. After green CI and self-review, squash merge the work branch into dev. Delete only the merged short-lived branch. After each merge, run `git switch dev`, `git pull --ff-only origin dev` and `git status -sb`. Confirm the tree is clean and `git rev-list --left-right --count dev...origin/dev` reports zero on both sides. Start the next branch from this updated dev.
+4. If the fast-forward fails or local dev has unique commits, inspect `git log --left-right --oneline dev...origin/dev`. Preserve local work and reconcile it through a separate work branch before continuing. Avoid forced resets and force pushes.
+5. When ready for release, open a **dev → main** PR from this repository. Use a merge commit to preserve shared history across releases. Keep dev. Neither merge deploys. The operator separately dispatches a release from main.
+
+## Repository rules
+
+Require PRs on dev and main. Enable the stable CI check on each after its first successful run. Set required approvals to zero for solo self-review. Block force pushes and deletion. Allow squash merges for work and merge commits for releases. Keep dev protected from automatic deletion. Validate the PR source and base in CI, including the source repository for dev → main. Reject a direct feature → main PR.
 
 ## Git conventions
 
-- Keep main releasable. Use one short-lived branch per task, e.g. `feat/SOP-003.1-monitor-checks` or `fix/SOP-003.2-duplicate-incident`. No permanent develop or staging branch for the MVP.
-- Use a scoped squash title, e.g. `feat(monitors): record scheduled checks`. Other common types are fix, test, docs, refactor, chore and ci. Link the task ID in the PR.
+- Keep main releasable. Name short-lived branches `<type>/<short-description>` in lowercase kebab-case, e.g. `feat/project-foundation`, `ci/pr-checks` or `fix/duplicate-incidents`.
+- Use Conventional Commits for commit subjects, PR titles and squash titles, e.g. `feat(monitors): record scheduled checks`. Other common types are fix, test, docs, refactor, chore and ci.
+- Keep SOP identifiers out of branch names and titles. Reference the step in the issue body, PR description and task evidence.
 - In the PR, include the user-visible change, acceptance criteria, evidence, D1 impact, rollback steps and screenshots for UI changes. Review the full diff before merging. A solo developer should not require a second human approval.
 - Use PRs for review and traceability. Keep GitHub Issues linked to [TASKS.md](TASKS.md) and use required checks on main. Avoid accidental publication of tokens, exports, environment files and logs, including in Git history.
 - Record deployed commit SHA, Worker version IDs and applied migration names in the release summary. Tag a verified milestone such as v1.0.0 after smoke checks.
 
 ## Verification before release
 
-Trigger CI on pull_request to main. Cancel superseded checks for the same PR. Start with one standard Ubuntu runner, read-only contents permission and a timeout. Use pinned tool versions, a frozen pnpm lockfile and reviewed full commit SHAs for external actions. Do not use production secrets in PR jobs or execute untrusted PR code in a privileged workflow.
+Trigger CI on `pull_request` targeting either `dev` or `main` on open, update and reopen. Cancel superseded checks for the same PR. Start with one standard Ubuntu runner, read-only contents permission and a timeout. Use pinned tool versions, a frozen pnpm lockfile and reviewed full commit SHAs for external actions. Do not use production secrets in PR jobs or execute untrusted PR code in a privileged workflow.
 
 1. Install with `pnpm install --frozen-lockfile`. Check formatting, lint, dependency findings and staged changes for secrets. Define each script in the workspace before requiring it.
 2. Build the API type declarations before checking web. Type-check web, api, demo and contracts with strict settings. Validate generated OpenAPI and the public/private route boundary from [API.md](API.md).

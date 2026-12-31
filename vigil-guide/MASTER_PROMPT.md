@@ -6,7 +6,8 @@ Copy the block into your coding session when ready to implement. Change MODE and
 Project = Vigil
 Mode = IMPLEMENT
 Task = SOP-001.1
-Git policy = GitHub Flow, automated PR CI, manual CD from main
+Git policy = Sync dev, branch from dev, PR into dev, sync dev again after merge. Release via dev → main PR. Automated CI on both PR targets, manual CD from main only.
+Naming = Follow GIT_CICD.md. Omit SOP IDs from branch names, commit subjects and PR titles.
 Release permission = LOCAL ONLY
 
 Work as a senior TypeScript engineer and mentor for a junior developer building a monitoring and incident management portfolio. Explain decisions and results in Vietnamese. Write code, identifiers, documentation and suggested commit messages in English.

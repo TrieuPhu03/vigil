@@ -4,7 +4,7 @@
 
 ## Working agreement
 
-Each numbered section is a parent task. Work on one numbered step at a time by default. A parent ID selects its first eligible unchecked step. Use the step ID in the branch, issue and evidence. Follow [Hybrid AI Workflow](AI_WORKFLOW.md), [GitHub Flow](GIT_CICD.md) and the [test matrix](TESTING.md). Requirements R1–R8 are in the [PRD](PRD.md). Milestones are in the [roadmap](ROADMAP.md).
+Each numbered section is a parent task. Work on one numbered step at a time by default. A parent ID selects its first eligible unchecked step. Use the step ID in the issue body, PR description and evidence. Follow [Hybrid AI Workflow](AI_WORKFLOW.md), [dev and main workflow](GIT_CICD.md) and the [test matrix](TESTING.md). Requirements R1–R8 are in the [PRD](PRD.md). Milestones are in the [roadmap](ROADMAP.md).
 
 Only check a step when its outcome has been verified. Add a row to the evidence log with the results. Keep a blocked remote action open while completing independent local work. For implementation changes inspect the diff, update affected documentation and include a regression test when appropriate. Close the linked issue after the PR merges.
 
@@ -13,8 +13,8 @@ Only check a step when its outcome has been verified. Add a row to the evidence 
 R1, R8 · T1, T8 · No prerequisites. Keep D1, authentication, Cron and full dashboard features out of this task.
 
 - [ ] SOP-001.1 — Create the minimal pnpm workspace, typed health route, generated specification and Next.js client. Reserve the demo package. Verify the live local response, failure and retry, build, lint, strict types and route test. Document local startup.
-- [ ] SOP-001.2 — After 001.1, prepare PR CI, ignore rules, PR template and dependency checks. Use a read-only job with no production secrets. Validate the workflow and run applicable checks locally.
-- [ ] SOP-001.3 — After 001.2 and authorized GitHub setup, review history before publication, bootstrap the default branch and activate required PR checks. Show a failing check followed by a passing correction. Verify that a merge triggers no production release.
+- [ ] SOP-001.2 — After 001.1, prepare PR CI for both dev and main, ignore rules, PR template and dependency checks. Use a read-only job with no production secrets. Validate the workflow and run applicable checks locally.
+- [ ] SOP-001.3 — After 001.2 and authorized GitHub setup, review repository history and activate required PR checks for dev and main. Verify work branches target dev and only dev can target main. Show a failing check followed by a passing correction. Verify that a merge triggers no production release.
 
 ## SOP-002 · Storage and private target
 

@@ -11,7 +11,7 @@
 ## Session loop
 
 1. Choose one task. Record scope, exclusions, evidence expected and a rollback plan if persistent data changes. Read only relevant design files.
-2. Inspect the repository and local changes. State a short approach and assumptions. Ask only about a material product decision or missing authority.
+2. Inspect the repository and local changes. For implementation, verify the work branch starts from updated dev and targets dev. After merge, sync dev before the next task. See [change path](GIT_CICD.md#change-path). State a short approach and assumptions. Ask only about a material product decision or missing authority.
 3. Build the smallest end-to-end slice. For a defect, reproduce it first. For a risky change, verify a failing test before the fix.
 4. Run focused checks then applicable workspace checks. Read the diff for accidental changes, secrets, new dependencies and contract drift.
 5. Summarize evidence and skipped checks. Before accepting the change, explain the data flow, one failure mode and why the chosen solution fits the budget. Keep Git publication and production release under human control unless separately authorized.
@@ -21,7 +21,7 @@
 
 Use PLAN for scope and trade-offs, MENTOR for guided practice, IMPLEMENT for pair programming, and REVIEW for a read-only diff review. In IMPLEMENT, apply test-first development to the high-risk cases in [TESTING.md](TESTING.md). The human operator reviews changes and initiates releases. AI review supplements that review.
 
-Use [TASKS.md](TASKS.md) as the delivery record. Start with SOP-001.1 only when implementation is requested. Use [ROADMAP.md](ROADMAP.md) for milestone order. Include the task ID in a GitHub Issue and PR once available. Keep evidence and status in TASKS and link the PR instead of copying its discussion.
+Use [TASKS.md](TASKS.md) as the delivery record. Start with SOP-001.1 only when implementation is requested. Use [ROADMAP.md](ROADMAP.md) for milestone order. Put the task ID in the issue body and PR description. Follow the [Git conventions](GIT_CICD.md#git-conventions) for branch names and titles. Keep evidence and status in TASKS and link the PR instead of copying its discussion.
 
 ## Reusable prompts
 

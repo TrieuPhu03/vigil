@@ -20,7 +20,7 @@
 | T5 | R5 | Anonymous admin request returns 401. Signed-in wrong account, missing provider link or unset operator ID grants no access. Correct operator succeeds. Reject invalid OAuth state and expired sessions. Logout prevents reuse. Check no-store and sanitized errors. |
 | T6 | R6 | Operator PATCH with missing or wrong Origin returns 403, unsupported media 415, empty or unknown fields 400, unknown monitor 404 and throttled request 429. Accept valid changes once. Confirm no audit entry for no-op and no partial state on failure. |
 | T7 | R7 | Verify 6h, 12h and 24h filters, comparison visibility, Average/Peak, keyboard timeline, history pagination, incident expansion and recovery. Test both themes at 360, 768 and 1280 px. |
-| T8 | R8 | A failing PR blocks merge. A successful merge creates no deployment. Reject non-main and superseded dispatches. Check artifact secret hygiene, deployment size and pending migrations. Run the release and rollback checks in GIT_CICD.md. |
+| T8 | R8 | Check both PR targets. Reject a feature PR to main or a dev branch from another repository targeting main. A failing PR blocks merge. Work → dev and dev → main merges leave production unchanged. Reject non-main and superseded dispatches. Check artifact secret hygiene, deployment size and pending migrations. Run the release and rollback checks in GIT_CICD.md. |
 
 ## Deterministic incident fixture
 

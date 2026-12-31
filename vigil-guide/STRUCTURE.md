@@ -2,7 +2,7 @@
 
 Follow [API design](API.md) for the types-only web dependency on `@vigil/api/rpc`. Emit API declarations before building web. The static export remains a prerequisite for Wrangler deployment.
 
-Target one public GitHub portfolio repository with a pnpm workspace under [GitHub Flow](GIT_CICD.md). Keep the root package and internal workspace packages marked private to prevent npm publication. Start with pnpm scripts and filters. Introduce a task runner only if CI needs caching or a more complex build graph.
+Target one public GitHub portfolio repository with a pnpm workspace under [dev and main workflow](GIT_CICD.md). Keep the root package and internal workspace packages marked private to prevent npm publication. Start with pnpm scripts and filters. Introduce a task runner only if CI needs caching or a more complex build graph.
 
 ## Planned layout
 
